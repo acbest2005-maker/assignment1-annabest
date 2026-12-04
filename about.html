@@ -1,9 +1,10 @@
 
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us - Workout Club</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -55,6 +56,7 @@
     </section>
 
     <!-- FAQ SECTION -->
+
     <section class="faq-section">
 
         <h2>Frequently Asked Questions</h2>
@@ -63,7 +65,7 @@
         <div class="faq-container">
 
             <div class="faq-item">
-                <button class="faq-question">
+                <button class="faq-question" aria-expanded="false">
                     What are your gym hours?
                     <span>+</span>
                 </button>
@@ -74,7 +76,7 @@
             </div>
 
             <div class="faq-item">
-                <button class="faq-question">
+                <button class="faq-question" aria-expanded="false">
                     What membership plans do you offer?
                     <span>+</span>
                 </button>
@@ -85,7 +87,7 @@
             </div>
 
             <div class="faq-item">
-                <button class="faq-question">
+                <button class="faq-question" aria-expanded="false">
                     Do you offer personal training?
                     <span>+</span>
                 </button>
@@ -96,7 +98,7 @@
             </div>
 
             <div class="faq-item">
-                <button class="faq-question">
+                <button class="faq-question" aria-expanded="false">
                     Do you offer group fitness classes?
                     <span>+</span>
                 </button>
@@ -107,7 +109,7 @@
             </div>
 
             <div class="faq-item">
-                <button class="faq-question">
+                <button class="faq-question" aria-expanded="false">
                     Can beginners join the gym?
                     <span>+</span>
                 </button>
@@ -118,7 +120,7 @@
             </div>
 
             <div class="faq-item">
-                <button class="faq-question">
+                <button class="faq-question" aria-expanded="false">
                     Do I need to bring my own equipment?
                     <span>+</span>
                 </button>
@@ -129,7 +131,7 @@
             </div>
 
             <div class="faq-item">
-                <button class="faq-question">
+                <button class="faq-question" aria-expanded="false">
                     Do you offer a free trial?
                     <span>+</span>
                 </button>
@@ -140,7 +142,7 @@
             </div>
 
             <div class="faq-item">
-                <button class="faq-question">
+                <button class="faq-question" aria-expanded="false">
                     What should I bring for my first workout?
                     <span>+</span>
                 </button>
@@ -159,12 +161,13 @@
     <p>© 2026 My Workout Club</p>
 </footer>
 
-<!-- FAQ JavaScript -->
+<!-- FAQ JAVASCRIPT -->
 
 <script>
     const questions = document.querySelectorAll(".faq-question");
 
     questions.forEach(function(question) {
+
         question.addEventListener("click", function() {
 
             const answer = this.nextElementSibling;
@@ -175,15 +178,23 @@
                 item.classList.remove("show");
             });
 
-            document.querySelectorAll(".faq-question span").forEach(function(icon) {
-                icon.textContent = "+";
+            // Reset all buttons
+            document.querySelectorAll(".faq-question").forEach(function(button) {
+                button.setAttribute("aria-expanded", "false");
+                button.querySelector("span").textContent = "+";
             });
 
             // Open the clicked answer
             if (!isOpen) {
                 answer.classList.add("show");
+                this.setAttribute("aria-expanded", "true");
                 this.querySelector("span").textContent = "-";
             }
+
         });
+
     });
 </script>
+
+</body>
+</html>
